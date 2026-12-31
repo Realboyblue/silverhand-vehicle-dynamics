@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+out/
+*.dll
+*.lib
+*.pdb
+*.mp4
+*.csv
+*.jsonl
+session.json
+state.tmp
