@@ -1,6 +1,6 @@
 # Silverhand Vehicle Dynamics
 
-[Download Beta 1 on Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/43006) · [GitHub release and checksums](https://github.com/Realboyblue/silverhand-vehicle-dynamics/releases/tag/v0.5.0-beta.1) · [Watch the Hoon comparison with game sound](https://github.com/Realboyblue/silverhand-vehicle-dynamics/releases/download/v0.5.0-beta.1/Silverhand-Vehicle-Dynamics-0.5.0-beta.1-Hoon.mp4)
+[Download Beta 1 on Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/43006) · [GitHub release and checksums](https://github.com/Realboyblue/silverhand-vehicle-dynamics/releases/tag/v0.5.0-beta.1) · [Watch the Hoon comparison with game sound](https://youtu.be/VllmJKx0WQY) · [Screenshots on Nexus](https://www.nexusmods.com/cyberpunk2077/mods/43006?tab=images)
 
 An experimental Cyberpunk 2077 driving mod for the Type-66 Hoon, Archer Hella, Mizutani Shion, Rayfield Caliburn and Thorton Mackinaw. Street is the default. A short handbrake tap starts a slide. Ease off the accelerator and centre steering to recover.
 
