@@ -15,9 +15,9 @@ mkdir "$WORK/out"
 bash gate/player/build.sh "$WORK/out"
 python3 -B tests/street_lease.py
 bash tests/plant.sh "$WORK/out/plant.so"
-archive="$WORK/SilverhandDynamics-0.5.0-beta.1.zip"
+archive="$WORK/SilverhandDynamics-0.5.0-beta.2.zip"
 python3 -B package.py "$WORK/out" "$archive"
-(cd "$WORK" && sha256sum -c SilverhandDynamics-0.5.0-beta.1.zip.sha256)
+(cd "$WORK" && sha256sum -c SilverhandDynamics-0.5.0-beta.2.zip.sha256)
 python3 -B tests/release.py "$archive"
 ```
 
@@ -25,12 +25,12 @@ The build checks the axle model for five vehicles at four update intervals befor
 
 The disarmed Lua suite exercises the exact packaged adapter with synthetic game observations. It covers record changes, unsupported variants, mounting, ownership, focus, damage, stale counters and known conflicts. The release verifier checks the exact beta archive and performs an installation and rollback rehearsal in a temporary folder. It does not launch or modify the game. Neither test substitutes for live checks of vehicle behaviour.
 
-## Beta 1 identity
+## Beta 2 identity
 
 | File | SHA-256 |
 | --- | --- |
-| SilverhandDynamics-0.5.0-beta.1.zip | `38a39110099acfff047951e54fc82d57e0e01eb147aabcbd3c6c128421bbed69` |
+| SilverhandDynamics-0.5.0-beta.2.zip | `a58afc3f1fb29c14fad53b693a4a9c4cfaf6a7935dc27ef3c91380998c661cf6` |
 | SilverhandDynamics.dll | `dfcba2c2126d908acbac67aa98900ef9d30aaa800b7ce74b124e3d2be04c7a15` |
-| Packaged init.lua | `63db4b0aa28a4413b7552b8f24460174f3b4a3ecf1aa30a682c64d4d13d5ad3c` |
+| Packaged init.lua | `5f29b2de8fb02151b55d7a6b8536273e01f857b983ee12106bd726bcd1995fdc` |
 
 A different compiler, source change, profile or compression library can change the digest. Investigate any mismatch before installing. For development builds, keep new output separate from the original artifacts and run the functional checks. The final identity check is specific to the unchanged beta.

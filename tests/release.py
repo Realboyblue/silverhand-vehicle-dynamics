@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import package
 
-ZIP = '38a39110099acfff047951e54fc82d57e0e01eb147aabcbd3c6c128421bbed69'
+ZIP = 'a58afc3f1fb29c14fad53b693a4a9c4cfaf6a7935dc27ef3c91380998c661cf6'
 DLL = 'dfcba2c2126d908acbac67aa98900ef9d30aaa800b7ce74b124e3d2be04c7a15'
 CET = 'bin/x64/plugins/cyber_engine_tweaks/mods/SilverhandDynamics'
 NATIVE = 'red4ext/plugins/SilverhandDynamics'

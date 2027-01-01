@@ -122,6 +122,36 @@ record='Vehicle.v_sportbike1_yaiba_kusanagi_player';lost('unsupported bike',5)
 record='Vehicle.v_sport2_quadra_type66_nomad';before=events
 assert(not tick(5) and before==events,'unapproved variant')
 record=records[1];assert(tick(3))
+local prior=assert(tick(2))
+now=now+.156
+callbacks.onUpdate(.156)
+local proof=assert(api.getStreetReset('93'),'missing frame interruption')
+assert(proof.stamp==prior.stamp and proof.tick==prior.tick and proof.generation==prior.losses+1)
+assert(proof.previousStamp and proof.previousStamp<proof.stamp)
+assert(not api.getStreetFrame('93') and not api.getStreetReset('94'))
+proof.id='94'
+assert(api.getStreetReset('93').id=='93','reset history leaked')
+assert(not tick(2) and api.getStreetReset('93'),'motion while reseeding')
+local fresh=assert(tick(1))
+assert(fresh.losses==prior.losses+1 and fresh.tick==prior.tick+1)
+callbacks.onOverlayOpen()
+assert(not api.getStreetReset('93'),'overlay must invalidate')
+callbacks.onOverlayClose()
+for _,dt in ipairs({0,-1,.35,.5}) do
+    assert(tick(4))
+    callbacks.onUpdate(dt)
+    assert(not api.getStreetReset('93'),'invalid gap')
+end
+assert(tick(4))
+callbacks.onUpdate(.22)
+damage=damage-1
+tick(1)
+assert(not api.getStreetReset('93'),'damage after pause')
+assert(tick(4))
+callbacks.onUpdate(.22)
+now=now+.501
+assert(not api.getStreetReset('93'),'expired reset')
+assert(tick(4))
 callbacks.onUpdate(.151)
 assert(not api.getStreetFrame('93'),'long update')
 assert(tick(3))

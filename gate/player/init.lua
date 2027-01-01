@@ -34,7 +34,10 @@ end
 local api={streetContract='street-xinput-1'}
 local snapshot,lastTick,losses=nil,0,0
 local lastDrive,lastMask,driveTime,maskTime
+local resetProof,previousStamp
 local function expire()
+    previousStamp=nil
+    resetProof=nil
     if snapshot then losses=losses+1 end
     snapshot=nil
     lastDrive,lastMask,driveTime,maskTime=nil,nil,nil,nil
@@ -49,6 +52,15 @@ function api.getStreetFrame(id)
     return copy
 end
 local incompatible={'SilverhandHandling','RoadPilot','CityAxlesPOC','Corsapunk'}
+-- Only a frame interruption can create this signal. It conveys no lease.
+function api.getStreetReset(id)
+    local r=resetProof
+    if not r or not enabled or overlay or r.id~=id or
+       os.clock()>=r.stamp+.50 or losses~=r.generation then return end
+    local copy={}
+    for k,v in pairs(r) do copy[k]=v end
+    return copy
+end
 local function conflict()
     for _,name in ipairs(incompatible) do
         if GetMod(name) then return name end
@@ -133,7 +145,19 @@ local function setup(car,name,m,id)
 end
 local function step(dt)
     elapsed=elapsed+dt
-    if overlay or not (dt>0 and dt<=.15) then return reset() end
+    if overlay or not (dt>0 and dt<=.15) then
+        local s=snapshot
+        local proof
+        if not overlay and enabled and s and owned and prev and
+           s.vehicle==owned.id and s.vehicle==prev.id and lastReady==owned.id and
+           requested=='street' and not activeRig and dt>.15 and dt<.35 then
+            proof={previousStamp=previousStamp,id=s.vehicle,stamp=s.stamp,tick=s.tick,generation=losses+1,
+                   dt=dt,health=prev.hp,at=os.clock()}
+        end
+        reset()
+        resetProof=proof
+        return
+    end
     local frameTime=dt
     dt=math.min(dt,.075)
     local sys=Game.GetSystemRequestsHandler()
@@ -171,7 +195,16 @@ local function step(dt)
         end
     end
     if requested=='stock' then return end
-    if not old or old.id~=id then expire();return end
+    if resetProof and (resetProof.id~=id or hp<resetProof.health-.01 or
+        os.clock()>=resetProof.stamp+.50) then resetProof=nil end
+    if not old or old.id~=id then
+        -- The first post-reset update only seeds the pose. Keep the
+        -- proof across this known initialization, never another expiry.
+        local seed=not old and resetProof or nil
+        expire()
+        resetProof=seed
+        return
+    end
     if hp<old.hp-.01 then return reset(car) end
     -- The radial menu can stop body updates while CET still receives dt,
     -- velocity and input. Do not accumulate impulses against a frozen frame.
@@ -265,6 +298,7 @@ local function step(dt)
     if lastDrive and info.x>lastDrive then driveTime=now end
     if lastMask and info.y>lastMask then maskTime=now end
     lastDrive,lastMask=info.x,info.y
+    if resetProof and (info.z~=1 or info.x<1 or info.y<1) then resetProof=nil end
     if not driveTime or not maskTime then return end
     if info.z~=1 or info.x<1 or info.y<1 or now-driveTime>=.15 or now-maskTime>=.15 then
         expire()
@@ -272,6 +306,9 @@ local function step(dt)
     end
     local effective=car:SilverhandDynamics(inputs,zero)
     local motor=car:SilverhandDynamics(extras,zero)
+    previousStamp=snapshot and snapshot.vehicle==id and snapshot.losses==losses
+        and snapshot.tick==lastTick and now>snapshot.stamp and now-snapshot.stamp<.085
+        and info.x>snapshot.drive and info.y>snapshot.mask and snapshot.stamp or nil
     lastTick=lastTick+1
     snapshot={vehicle=id,profile='street',implementation='jolt-hybrid',stamp=now,
         tick=lastTick,losses=losses,drive=info.x,mask=info.y,leased=true,

@@ -1,4 +1,4 @@
-# Silverhand Vehicle Dynamics 0.5.0 beta 1
+# Silverhand Vehicle Dynamics 0.5.0 beta 2
 
 Street is the default. The hybrid replaces the driving forces for five exact player-car records. Cyberpunk handles the body, contact, suspension, gravity, collisions and damage.
 
@@ -39,3 +39,7 @@ The separate supervised Johnny experiment uses the `street-xinput-1` input contr
 Park and exit the game fully. Move both listed folders outside the game. If returning to a previous build, restore both matching folders together. Keep shared framework files, key bindings and saves intact. Start the game again and confirm native steering and braking.
 
 Report the exact game version, installed vehicle mods, car record, profile, input device and the steps to reproduce the issue. Exclude personal paths and saves from public reports.
+
+## Changes in beta 2
+
+A compatible driver can now distinguish a brief game-frame interruption from other losses of control. The signal is read-only. It does not drive the car or grant permission to resume. The driver must check the vehicle, destination and fresh motion data before continuing. Control can still drop during a trip. Stay ready to brake. The native library, handling presets and manual controls are unchanged from beta 1.
